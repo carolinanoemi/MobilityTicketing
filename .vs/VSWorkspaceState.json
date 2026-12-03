@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\database",
+    "\\database\\postgres",
+    "\\database\\postgres\\experiments",
+    "\\database\\postgres\\experiments\\lecture03",
+    "\\database\\postgres\\experiments\\lecture04",
+    "\\database\\postgres\\init",
+    "\\database\\postgres\\migrations",
+    "\\database\\postgres\\queries",
+    "\\docs"
+  ],
+  "SelectedNode": "\\database\\postgres\\migrations\\031_backfill_ticket_product.sql",
+  "PreviewInSolutionExplorer": false
+}
