@@ -41,11 +41,11 @@ command -v docker >/dev/null || { echo 'Docker is required.' >&2; exit 2; }
 docker compose version >/dev/null
 case "$action" in
   up)
-    docker compose -f compose-lecture10.yaml up -d --wait --wait-timeout 90 mongo1 mongo2 mongo3 client
-    docker compose -f compose-lecture10.yaml exec -T client mongosh --quiet --nodb --file /lab/scripts/init.js ;;
-  down) docker compose -f compose-lecture10.yaml down ;;
-  check) docker compose -f compose-lecture10.yaml exec -T client mongosh --quiet --nodb --file /lab/scripts/check.js ;;
-  *) docker compose -f compose-lecture10.yaml exec -T -e LAB_ACTION="$action" -e LAB_IDS="$ids" \
+    docker compose -f compose-replica-set.yaml up -d --wait --wait-timeout 90 mongo1 mongo2 mongo3 client
+    docker compose -f compose-replica-set.yaml exec -T client mongosh --quiet --nodb --file /lab/scripts/init.js ;;
+  down) docker compose -f compose-replica-set.yaml down ;;
+  check) docker compose -f compose-replica-set.yaml exec -T client mongosh --quiet --nodb --file /lab/scripts/check.js ;;
+  *) docker compose -f compose-replica-set.yaml exec -T -e LAB_ACTION="$action" -e LAB_IDS="$ids" \
        -e LAB_SETTING="$setting" -e LAB_MEMBER="$member" \
        client mongosh --quiet --nodb --file /lab/scripts/runner.js ;;
 esac

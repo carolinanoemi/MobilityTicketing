@@ -6,7 +6,7 @@ LAB_BUCKET=mobility-archive-lab
 LAB_KEY=validation-exports/2026-11-20/validations.jsonl
 
 lab_compose() {
-    docker compose --project-directory "$LAB_ROOT" -f "$LAB_ROOT/compose-lecture11.yaml" "$@"
+    docker compose --project-directory "$LAB_ROOT" -f "$LAB_ROOT/compose-cloud-storage.yaml" "$@"
 }
 
 s3() {
